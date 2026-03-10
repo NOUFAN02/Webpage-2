@@ -1,0 +1,740 @@
+/* ===========================
+   IoTLearn – style.css
+   =========================== */
+
+/* ── Variables ── */
+:root {
+  --bg: #070d1a;
+  --surface: #0f1e35;
+  --surface2: #162540;
+  --border: #1e3a5f;
+  --accent: #00d4ff;
+  --accent2: #0099cc;
+  --text: #e0f0ff;
+  --muted: #4a6d8c;
+  --success: #00e5a0;
+  --warning: #ffc84a;
+  --danger: #ff5e7e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ===========================
+   Body
+   =========================== */
+body {
+  background-color: #0f172a;
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  background-image:
+    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(0,180,255,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 30% at 90% 80%, rgba(0,80,160,0.07) 0%, transparent 50%);
+  min-height: 100vh;
+}
+
+/* ===========================
+   Navbar
+   =========================== */
+.navbar {
+  background: rgba(7, 13, 26, 0.85) !important;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #334155;
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-brand {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  color: #38bdf8 !important;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+
+.nav-link {
+  color: var(--muted) !important;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 14px !important;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent) !important;
+  background: rgba(0,212,255,0.07);
+}
+
+/* ===========================
+   Hero
+   =========================== */
+.hero-section {
+  position: relative;
+  padding: 100px 0;
+  border-bottom: 1px solid #334155;
+  background: linear-gradient(rgba(15,23,42,0.75), rgba(15,23,42,0.92)),
+              url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=80') center/cover no-repeat;
+}
+
+.hero-section h1 span {
+  color: #0dcaf0;
+}
+
+/* ===========================
+   Stats Bar
+   =========================== */
+.stats-bar {
+  background-color: var(--surface);
+  border-bottom: 1px solid #334155;
+  padding: 24px 0;
+}
+
+.stat-item h4 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #0dcaf0;
+  margin-bottom: 2px;
+}
+
+.stat-item p {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* ===========================
+   Page Header (courses & contact)
+   =========================== */
+.page-header {
+  padding: 64px 0 48px;
+  border-bottom: 1px solid #334155;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: -80px;
+  width: 400px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-header-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page-header-label::after {
+  content: '';
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.5;
+}
+
+.page-header h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.page-header h1 span {
+  color: var(--accent);
+}
+
+.page-header p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 10px;
+  font-weight: 400;
+}
+
+/* ===========================
+   About IoT Section
+   =========================== */
+.about-iot-section {
+  padding: 70px 0;
+  border-bottom: 1px solid #334155;
+}
+
+.about-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #0dcaf0;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.about-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.about-img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid #334155;
+  display: block;
+}
+
+/* Floating badge over image */
+.about-badge {
+  position: absolute;
+  bottom: -16px;
+  right: 24px;
+  background-color: var(--surface);
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 16px 24px;
+  text-align: center;
+  min-width: 140px;
+}
+
+.badge-number {
+  display: block;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0dcaf0;
+  line-height: 1.1;
+}
+
+.badge-label {
+  display: block;
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+.about-heading {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-bottom: 28px;
+  line-height: 1.4;
+}
+
+.about-feature {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.feature-icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 10px;
+  background-color: #0c2a3e;
+  border: 1px solid #164e63;
+  color: #0dcaf0;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-feature h6 {
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+.about-feature p {
+  color: #64748b;
+  font-size: 0.82rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ===========================
+   Roadmap – Full-width centered
+   =========================== */
+.roadmap-section {
+  padding: 60px 0;
+  border-bottom: 1px solid #334155;
+}
+
+.roadmap-grid {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+.roadmap-card {
+  background-color: var(--surface);
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 28px 22px;
+  flex: 1 1 180px;
+  max-width: 220px;
+  text-align: center;
+}
+
+.roadmap-card:hover {
+  border-color: #0dcaf0;
+}
+
+.roadmap-card .step-number {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #0c2a3e;
+  border: 2px solid #0dcaf0;
+  color: #0dcaf0;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.roadmap-card h6 {
+  font-weight: 700;
+  color: #f1f5f9;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.roadmap-card p {
+  color: #64748b;
+  font-size: 0.78rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.roadmap-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0dcaf0;
+  font-size: 1.2rem;
+  padding: 0 8px;
+  opacity: 0.5;
+}
+
+@media (max-width: 768px) {
+  .roadmap-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+  .roadmap-connector {
+    transform: rotate(90deg);
+    padding: 4px 0;
+  }
+  .roadmap-card {
+    max-width: 100%;
+    width: 100%;
+    text-align: left;
+  }
+  .roadmap-card .step-number {
+    margin: 0 0 12px 0;
+  }
+}
+
+/* ===========================
+   Testimonials – 3 Card Layout
+   =========================== */
+.testimonials-section {
+  padding: 70px 0;
+  border-bottom: 1px solid #334155;
+}
+
+.testi-heading {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0dcaf0;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.testi-underline {
+  width: 60px;
+  height: 3px;
+  background-color: #0dcaf0;
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+.tcard {
+  background-color: var(--surface);
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 20px 24px 28px;
+  position: relative;
+  margin-top: 44px;
+}
+
+.tcard:hover {
+  border-color: #0dcaf0;
+}
+
+/* Avatar floats above the card top edge */
+.tcard-avatar-wrap {
+  position: relative;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.tcard-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #0dcaf0;
+  background-color: var(--bg);
+}
+
+.tcard-body {
+  margin-top: 48px;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.tcard-body p {
+  color: #94a3b8;
+  font-size: 0.84rem;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.tquote-open {
+  color: #0dcaf0;
+  font-size: 1.4rem;
+  display: block;
+  margin-bottom: 6px;
+  line-height: 1;
+}
+
+.tquote-close {
+  color: #0dcaf0;
+  font-size: 1.4rem;
+  display: block;
+  margin-top: 6px;
+  line-height: 1;
+  transform: rotate(180deg);
+}
+
+.tcard-name {
+  font-weight: 700;
+  color: #0dcaf0;
+  font-size: 0.95rem;
+  margin: 0 0 4px;
+}
+
+.tcard-role {
+  font-weight: 400;
+  color: #64748b;
+  font-size: 0.78rem;
+}
+
+.tcard-course {
+  color: #475569;
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+/* ===========================
+   Filter Bar (courses page)
+   =========================== */
+.filter-bar {
+  padding: 22px 0;
+  border-bottom: 1px solid #334155;
+  background: rgba(15, 30, 53, 0.5);
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 7px 18px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: rgba(0,212,255,0.1);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.course-count {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.course-count span {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ===========================
+   Course Cards
+   =========================== */
+.courses-section {
+  padding: 52px 0 80px;
+}
+
+.course-card {
+  background: var(--surface);
+  border: 1px solid #334155;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+  animation: fadeUp 0.5s ease both;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  border-color: #0dcaf0 !important;
+  box-shadow: 0 12px 40px rgba(0, 212, 255, 0.1);
+}
+
+.col-md-4:nth-child(1) .course-card { animation-delay: 0.05s; }
+.col-md-4:nth-child(2) .course-card { animation-delay: 0.12s; }
+.col-md-4:nth-child(3) .course-card { animation-delay: 0.19s; }
+.col-md-4:nth-child(4) .course-card { animation-delay: 0.26s; }
+.col-md-4:nth-child(5) .course-card { animation-delay: 0.33s; }
+.col-md-4:nth-child(6) .course-card { animation-delay: 0.40s; }
+
+.card-img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-img-wrap img,
+.course-card .card-img-top {
+  height: 170px;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+  filter: brightness(0.85) saturate(0.9);
+}
+
+.course-card:hover .card-img-wrap img {
+  transform: scale(1.05);
+}
+
+.img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(7,13,26,0.85) 100%);
+}
+
+.card-body {
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+}
+
+/* Level Badges */
+.level-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: 12px;
+  align-self: flex-start;
+}
+
+.level-badge.beginner {
+  background: rgba(0,229,160,0.1);
+  border: 1px solid rgba(0,229,160,0.3);
+  color: var(--success);
+}
+
+.level-badge.intermediate {
+  background: rgba(255,200,74,0.1);
+  border: 1px solid rgba(255,200,74,0.3);
+  color: var(--warning);
+}
+
+.level-badge.advanced {
+  background: rgba(255,94,126,0.1);
+  border: 1px solid rgba(255,94,126,0.3);
+  color: var(--danger);
+}
+
+.level-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.card-desc {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.65;
+  flex-grow: 1;
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+
+.card-meta {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.meta-item i {
+  color: var(--accent);
+  font-size: 0.75rem;
+}
+
+/* Enroll Button */
+.enroll-btn {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.25s ease;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.enroll-btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.enroll-btn i {
+  font-size: 0.85rem;
+}
+
+/* ===========================
+   Contact Form Inputs
+   =========================== */
+.form-control {
+  background-color: var(--surface) !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+.form-control:focus {
+  border-color: #0dcaf0 !important;
+  box-shadow: 0 0 0 3px rgba(13, 202, 240, 0.15) !important;
+}
+
+.form-control::placeholder {
+  color: #475569;
+}
+
+/* Info box (contact page) */
+.info-box {
+  border-radius: 12px;
+  border: 1px solid #334155;
+  padding: 28px;
+}
+
+/* ===========================
+   Footer
+   =========================== */
+footer {
+  background: #040a14;
+  border-top: 1px solid #334155;
+  padding: 30px 0;
+}
+
+.footer-brand {
+  font-family: 'Space Mono', monospace;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.footer-copy {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ===========================
+   Animations
+   =========================== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================
+   Scrollbar
+   =========================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent2); }

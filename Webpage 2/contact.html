@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoTLearn - Contact</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-dark text-light">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+
+    <a class="navbar-brand" href="index.html">
+      <i class="bi bi-cpu-fill me-2"></i>IoTLearn
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="courses.html">Courses</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="contact.html">Contact</a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- Page Header -->
+<div class="page-header py-5 bg-black">
+  <div class="container">
+
+    <h1 class="fw-bold text-white">Contact Us</h1>
+    <p class="text-secondary mt-1 mb-0">
+      Have a question? Send us a message.
+    </p>
+
+  </div>
+</div>
+
+
+<!-- Contact Section -->
+<section class="py-5">
+
+  <div class="container">
+
+    <div class="row g-4">
+
+      <!-- Contact Form -->
+      <div class="col-lg-7">
+
+        <div id="successMsg" class="alert alert-success d-none" role="alert">
+          <i class="bi bi-check-circle-fill me-2"></i>
+          Message sent! We'll reply within 24 hours.
+        </div>
+
+        <form id="contactForm" novalidate>
+
+          <div class="mb-3">
+            <label class="form-label text-secondary fw-semibold small">
+              Full Name *
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              id="name"
+              placeholder="Noufan"
+              required
+              minlength="3"
+            >
+
+            <div class="invalid-feedback">
+              Name must be at least 3 characters.
+            </div>
+          </div>
+
+
+          <div class="mb-3">
+            <label class="form-label text-secondary fw-semibold small">
+              Email *
+            </label>
+
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              placeholder="noufan@example.com"
+              required
+            >
+
+            <div class="invalid-feedback">
+              Enter a valid email address.
+            </div>
+          </div>
+
+
+          <div class="mb-4">
+            <label class="form-label text-secondary fw-semibold small">
+              Message *
+            </label>
+
+            <textarea
+              class="form-control"
+              id="message"
+              rows="5"
+              placeholder="Your message..."
+              required
+              minlength="10"
+            ></textarea>
+
+            <div class="invalid-feedback">
+              Message must be at least 10 characters.
+            </div>
+          </div>
+
+
+          <button type="submit" class="btn btn-info text-dark fw-semibold px-4">
+            Send Message
+          </button>
+
+        </form>
+
+      </div>
+
+
+      <!-- Contact Info -->
+      <div class="col-lg-5">
+
+        <div class="info-box bg-dark p-4 h-100 rounded border">
+
+          <h2 class="text-white fw-bold mb-4">
+            Get in Touch
+          </h2>
+
+          <p class="text-secondary mb-3">
+            <i class="bi bi-envelope-fill text-info me-2"></i>
+            support@iotlearn.com
+          </p>
+
+          <p class="text-secondary mb-3">
+            <i class="bi bi-telephone-fill text-info me-2"></i>
+            +91 98765 43210
+          </p>
+
+          <p class="text-secondary mb-3">
+            <i class="bi bi-geo-alt-fill text-info me-2"></i>
+            Bangalore, India
+          </p>
+
+          <p class="text-secondary mb-0">
+            <i class="bi bi-clock-fill text-info me-2"></i>
+            Mon–Fri, 9 AM – 6 PM IST
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- Footer -->
+<footer class="bg-black py-4 text-center">
+
+  <p class="text-secondary small mb-0">
+    © 2024 IoTLearn. All rights reserved.
+  </p>
+
+</footer>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const name = document.getElementById("name");
+  const email = document.getElementById("email");
+  const message = document.getElementById("message");
+
+  let valid = true;
+
+  [name,email,message].forEach(el=>{
+    el.classList.remove("is-invalid","is-valid");
+  });
+
+
+  if(name.value.trim().length < 3){
+    name.classList.add("is-invalid");
+    valid=false;
+  } else {
+    name.classList.add("is-valid");
+  }
+
+
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){
+    email.classList.add("is-invalid");
+    valid=false;
+  } else {
+    email.classList.add("is-valid");
+  }
+
+
+  if(message.value.trim().length < 10){
+    message.classList.add("is-invalid");
+    valid=false;
+  } else {
+    message.classList.add("is-valid");
+  }
+
+
+  if(valid){
+
+    document.getElementById("successMsg").classList.remove("d-none");
+
+    this.reset();
+
+    this.querySelectorAll(".is-valid").forEach(el=>{
+      el.classList.remove("is-valid");
+    });
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
